@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+---
+
+<Layout
+  title="Thanks — we got it"
+  description="Your message has been received. We'll be in touch within one business day."
+>
+  <section class="relative overflow-hidden bg-white">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-[var(--color-amber-100)]/50 blur-3xl"></div>
+      <div class="absolute top-40 -left-20 w-[400px] h-[400px] rounded-full bg-[var(--color-navy-50)] blur-3xl"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-3xl px-6 lg:px-10 pt-32 pb-32 text-center">
+      <div class="inline-flex w-20 h-20 mb-10 items-center justify-center rounded-full bg-[var(--color-amber-50)] border border-[var(--color-amber-200)] text-[var(--color-amber-700)]">
+        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Message received</p>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-[var(--color-navy-700)] leading-[1.05] mb-6">
+        Thanks — <span class="text-gradient">we got it.</span>
+      </h1>
+      <p class="text-lg text-[var(--color-ink-muted)] leading-relaxed mb-10 max-w-xl mx-auto">
+        We'll review your details and get back to you within one business day. If it's urgent, give us a call.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4 mb-16">
+        <Button href="tel:+19497796120" variant="primary" size="lg">(949) 779-6120</Button>
+        <Button href="/" variant="secondary" size="lg">Back to home</Button>
+      </div>
+
+      <div class="pt-12 border-t border-[var(--color-navy-100)] grid sm:grid-cols-2 gap-5 text-left max-w-2xl mx-auto">
+        <a href="/services/seo" class="group p-5 rounded-xl bg-white border border-[var(--color-navy-100)] hover:border-[var(--color-amber-300)] hover:shadow-lg hover:shadow-[#023047]/5 transition-all">
+          <div class="text-[var(--color-amber-700)] text-xs font-semibold uppercase tracking-wider mb-2">While you wait</div>
+          <div class="text-[var(--color-navy-700)] font-display font-bold group-hover:text-[var(--color-amber-700)] transition-colors">Read about our SEO process →</div>
+        </a>
+        <a href="/services/paid-search" class="group p-5 rounded-xl bg-white border border-[var(--color-navy-100)] hover:border-[var(--color-amber-300)] hover:shadow-lg hover:shadow-[#023047]/5 transition-all">
+          <div class="text-[var(--color-amber-700)] text-xs font-semibold uppercase tracking-wider mb-2">Learn more</div>
+          <div class="text-[var(--color-navy-700)] font-display font-bold group-hover:text-[var(--color-amber-700)] transition-colors">See our Paid Search approach →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

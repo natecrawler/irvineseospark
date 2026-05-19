@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+
+const milestones = [
+  { year: '2011', title: 'Founded in Irvine', body: 'Started as a one-person SEO shop helping local Orange County businesses get found on Google.' },
+  { year: '2015', title: 'Expanded to paid search', body: 'Added Google Ads management as clients asked for faster results alongside organic growth.' },
+  { year: '2019', title: 'Weathered every algorithm update', body: 'Helpful content, Penguin, BERT, AI Overviews — our clients held rankings through each.' },
+  { year: '2026', title: 'AI-augmented, human-led', body: 'AI tools accelerate research and reporting. Senior strategists still own every decision.' },
+];
+
+const values = [
+  { title: 'Senior people, every account', body: 'Junior account managers learn on someone else\'s budget. Yours gets a specialist who\'s shipped this work for years.' },
+  { title: 'Show your work', body: 'Every report names the page, the keyword, the change, the result. If we did something, you\'ll see it.' },
+  { title: 'You own your accounts', body: 'Your Google Ads account, your tracking, your content. We work in them — we don\'t hold them hostage.' },
+  { title: 'Boring beats clever', body: 'The fundamentals work. We\'d rather get your title tags right than chase the latest hack that\'ll be dead in 6 months.' },
+  { title: 'No fake urgency', body: 'No "limited spots" nonsense. If we\'re a fit, we\'re a fit — and we\'ll tell you straight if we\'re not.' },
+  { title: 'Tied to revenue', body: 'Rankings and impressions don\'t pay the bills. Conversions and qualified leads do. That\'s what we report on.' },
+];
+---
+
+<Layout
+  title="About Irvine SEO Spark"
+  description="SEO and digital marketing agency founded in Irvine, CA in 2011. Co-founded by Suzan Boiler. Senior strategists, transparent reporting, real results for Orange County businesses."
+>
+  <section class="relative overflow-hidden bg-[var(--color-navy-600)] text-white">
+    <div class="absolute inset-0 pointer-events-none section-grid-bg opacity-20"></div>
+    <div class="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-[var(--color-amber-500)]/10 blur-3xl"></div>
+    <div class="relative mx-auto max-w-7xl px-6 lg:px-10 pt-20 pb-20 lg:pt-28 lg:pb-24">
+      <div class="max-w-3xl">
+        <p class="text-[var(--color-amber-400)] font-semibold text-xs uppercase tracking-[0.2em] mb-5">About</p>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
+          Search marketing that <span class="text-[var(--color-amber-400)]">drives measurable results.</span>
+        </h1>
+        <p class="mt-7 text-lg text-white/75 max-w-2xl leading-relaxed">
+          We're a small, senior team based in Irvine, California. We've been doing SEO and paid search since 2011 — through every algorithm update, every platform change, every "this is the end of search" headline. We're still here, and our clients still rank.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Co-founder</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+            Meet Suzan Boiler.
+          </h2>
+          <p class="mt-5 text-[var(--color-ink-muted)] leading-relaxed">
+            Suzan co-founded Irvine SEO Spark in 2011 after watching too many local businesses get burned by big-agency promises that didn\'t deliver. She built the firm around a simple idea: senior people, honest reports, and revenue you can point to.
+          </p>
+          <p class="mt-4 text-[var(--color-ink-muted)] leading-relaxed">
+            Today she still leads strategy on every account. If you sign with us, she'll be on the kickoff call — not a sales rep who hands you off to a junior the moment you say yes.
+          </p>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="relative aspect-square max-w-md mx-auto">
+            <div class="absolute -inset-4 bg-gradient-to-br from-[var(--color-amber-200)] via-[var(--color-amber-100)] to-[var(--color-navy-50)] rounded-3xl blur-2xl opacity-70"></div>
+            <div class="relative w-full h-full rounded-3xl bg-[var(--color-navy-600)] flex items-center justify-center overflow-hidden">
+              <div class="absolute inset-0 section-grid-bg opacity-10"></div>
+              <div class="relative text-center text-white px-8">
+                <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-[var(--color-amber-500)] flex items-center justify-center text-[var(--color-navy-700)] font-display font-bold text-4xl">SB</div>
+                <div class="font-display font-bold text-2xl text-white">Suzan Boiler</div>
+                <div class="text-white/70 text-sm mt-1">Co-founder & Strategy Lead</div>
+                <div class="mt-6 pt-6 border-t border-white/15 text-sm text-white/65 italic leading-relaxed">
+                  "We win because we do the boring stuff right. That's it."
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-bg-soft)]">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Timeline</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          15 years and counting.
+        </h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {milestones.map((m, i) => (
+          <div class:list={['p-6 rounded-2xl bg-white border border-[var(--color-navy-100)] reveal', `reveal-delay-${i + 1}`]}>
+            <div class="text-3xl font-display font-extrabold text-gradient mb-3">{m.year}</div>
+            <h3 class="font-display font-bold text-[var(--color-navy-700)] text-lg mb-2">{m.title}</h3>
+            <p class="text-[var(--color-ink-muted)] text-sm leading-relaxed">{m.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">What we believe</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          Six things we don\'t compromise on.
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {values.map((v, i) => (
+          <div class:list={['p-6 rounded-2xl bg-white border border-[var(--color-navy-100)] hover:border-[var(--color-amber-300)] hover:shadow-lg hover:shadow-[#023047]/5 transition-all reveal', `reveal-delay-${(i % 4) + 1}`]}>
+            <h3 class="font-display font-bold text-[var(--color-navy-700)] text-lg mb-2">{v.title}</h3>
+            <p class="text-[var(--color-ink-muted)] text-sm leading-relaxed">{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-navy-600)] text-white overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-[400px] h-[400px] rounded-full bg-[var(--color-amber-500)]/10 blur-3xl"></div>
+    <div class="relative mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+          Let's see if we're a fit.
+        </h2>
+        <p class="mt-5 text-white/75 text-lg leading-relaxed">
+          30-minute discovery call. We'll ask about your business, your goals, and your numbers. If we can help, we'll tell you how. If we can't, we'll tell you that too.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <Button href="/contact" variant="amber" size="lg">Book a discovery call</Button>
+          <a href="/services" class="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/25 text-white font-semibold text-base hover:bg-white/5 transition-all">
+            See services
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

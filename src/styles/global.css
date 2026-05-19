@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  /* Light theme base */
+  --color-bg: #ffffff;
+  --color-bg-soft: #f7f9fb;
+  --color-bg-card: #ffffff;
+
+  --color-ink: #0b1d2a;
+  --color-ink-muted: rgba(11, 29, 42, 0.72);
+  --color-ink-subtle: rgba(11, 29, 42, 0.55);
+  --color-ink-faint: rgba(11, 29, 42, 0.12);
+
+  /* Navy — brand primary (from Elementor kit #023047) */
+  --color-navy-50: #f0f5f8;
+  --color-navy-100: #d6e3ea;
+  --color-navy-200: #a9c2cf;
+  --color-navy-300: #5e8497;
+  --color-navy-400: #2a5d7a;
+  --color-navy-500: #00486B;
+  --color-navy-600: #023047;
+  --color-navy-700: #022539;
+  --color-navy-800: #021a29;
+  --color-navy-900: #010f1a;
+
+  /* Amber — brand secondary (from Elementor kit #FFB703) */
+  --color-amber-50: #fff8e5;
+  --color-amber-100: #ffeeba;
+  --color-amber-200: #ffe089;
+  --color-amber-300: #ffcd47;
+  --color-amber-400: #ffbe1f;
+  --color-amber-500: #FFB703;
+  --color-amber-600: #d99a00;
+  --color-amber-700: #b27d00;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-navy-600);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  ::selection {
+    background: var(--color-amber-500);
+    color: var(--color-navy-600);
+  }
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, #FFB703 0%, #d99a00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-brand {
+  background: linear-gradient(135deg, #023047 0%, #00486B 100%);
+}
+
+@utility bg-gradient-amber {
+  background: linear-gradient(135deg, #FFB703 0%, #d99a00 100%);
+}
+
+@utility ring-brand {
+  box-shadow: 0 0 0 1px rgba(2, 48, 71, 0.18);
+}
+
+@utility section-grid-bg {
+  background-image:
+    linear-gradient(rgba(2, 48, 71, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 48, 71, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 80ms; }
+  .reveal-delay-2 { transition-delay: 160ms; }
+  .reveal-delay-3 { transition-delay: 240ms; }
+  .reveal-delay-4 { transition-delay: 320ms; }
+  .reveal-delay-5 { transition-delay: 400ms; }
+  .reveal-delay-6 { transition-delay: 480ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,191 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+
+const deliverables = [
+  {
+    title: 'Campaign Strategy & Build',
+    body: 'Account structure, campaign segmentation, and ad group architecture built around buyer intent. Every keyword in the right place from day one.',
+  },
+  {
+    title: 'Conversion Tracking',
+    body: 'GA4, Google Ads conversions, server-side tracking where it matters. You can\'t optimize what you can\'t measure — and most accounts measure wrong.',
+  },
+  {
+    title: 'Daily Bid & Budget Management',
+    body: 'Smart bidding tuned, budget moved to the campaigns producing, wasted spend cut. Real attention, not "set and forget."',
+  },
+  {
+    title: 'Landing Page CRO',
+    body: 'A great ad on a weak landing page wastes money. We audit, recommend, and (when needed) build dedicated landing pages that actually convert.',
+  },
+  {
+    title: 'A/B Ad Testing',
+    body: 'Headlines, descriptions, extensions, and assets continuously tested. Statistically significant winners scaled, losers killed.',
+  },
+  {
+    title: 'ROAS-Focused Reporting',
+    body: 'Monthly reports built around cost per lead, conversion rate, and revenue — not impressions. Every dollar accounted for.',
+  },
+];
+
+const launchTimeline = [
+  { week: 'Week 1', title: 'Strategy & tracking', body: 'Account audit (or fresh build), conversion tracking installed and verified, keyword and competitor research, ad copy drafted.' },
+  { week: 'Week 2', title: 'Launch', body: 'Campaigns live. Conservative bids while we gather data. You start getting leads in days, not months.' },
+  { week: 'Week 3–4', title: 'Optimize', body: 'Negative keywords added, weak ads paused, budget moved to winners. Cost per lead starts dropping.' },
+  { week: 'Month 2+', title: 'Scale', body: 'Smart bidding ramped, landing pages tested, ad spend scaled to your target CPL. Ongoing weekly optimization.' },
+];
+
+const faqs = [
+  { q: 'What\'s the minimum ad spend?', a: 'We recommend $2,000+/month in ad spend for local Orange County campaigns — below that, you don\'t get enough data to optimize. For competitive markets or broader geographies, $5,000+ is the floor.' },
+  { q: 'Will I see leads in the first week?', a: 'Usually yes. Campaigns launch in week two, and leads typically come in within days. Cost-per-lead is highest in weeks 1–3 and drops as we optimize.' },
+  { q: 'Do you charge a percentage of ad spend?', a: 'No. Flat management fee. Performance-based fees create incentive to spend your budget regardless of return — we\'d rather earn the renewal on results.' },
+  { q: 'Can I keep my existing Google Ads account?', a: 'Yes. You own your account, always. We get manager-level access, work in your account, and you keep the data and history when we part ways.' },
+];
+---
+
+<Layout
+  title="Google Ads & Paid Search Services in Irvine, CA"
+  description="Google Ads management for Orange County businesses. Conversion-focused campaigns, daily optimization, and ROAS-driven reporting from senior PPC strategists in Irvine."
+>
+  <section class="relative overflow-hidden bg-[var(--color-navy-600)] text-white">
+    <div class="absolute inset-0 pointer-events-none section-grid-bg opacity-20"></div>
+    <div class="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-[var(--color-amber-500)]/10 blur-3xl"></div>
+    <div class="relative mx-auto max-w-7xl px-6 lg:px-10 pt-20 pb-20 lg:pt-28 lg:pb-24">
+      <nav class="text-sm text-white/55 mb-6">
+        <a href="/services" class="hover:text-[var(--color-amber-400)] transition-colors">Services</a>
+        <span class="mx-2">/</span>
+        <span class="text-white/85">Paid Search</span>
+      </nav>
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <p class="text-[var(--color-amber-400)] font-semibold text-xs uppercase tracking-[0.2em] mb-5">Paid Search</p>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
+            Google Ads that <span class="text-[var(--color-amber-400)]">pay for themselves.</span>
+          </h1>
+          <p class="mt-7 text-lg text-white/75 max-w-2xl leading-relaxed">
+            Conversion-first Google Ads management for Orange County businesses. We optimize toward revenue — not impressions, not clicks. Every dollar of spend, every lead, every cost-per-acquisition shown in the report.
+          </p>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <Button href="/contact" variant="amber" size="lg">Get a free account audit</Button>
+            <a href="/services/seo" class="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/25 text-white font-semibold text-base hover:bg-white/5 transition-all">
+              Compare with SEO
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]" data-counter="14" data-prefix="" data-suffix=" days" data-duration="1400">14 days</div>
+              <p class="text-white/60 text-xs mt-1">avg. time to first qualified lead</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]" data-counter="38" data-prefix="-" data-suffix="%" data-duration="1800">-38%</div>
+              <p class="text-white/60 text-xs mt-1">avg. CPL reduction in month 1</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]">Flat</div>
+              <p class="text-white/60 text-xs mt-1">management fee — no % of spend</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]">You</div>
+              <p class="text-white/60 text-xs mt-1">always own the Google Ads account</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">What's included</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          End-to-end Google Ads, done right.
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {deliverables.map((d, i) => (
+          <div class:list={['p-6 rounded-2xl bg-white border border-[var(--color-navy-100)] hover:border-[var(--color-amber-300)] hover:shadow-lg hover:shadow-[#023047]/5 transition-all reveal', `reveal-delay-${(i % 4) + 1}`]}>
+            <div class="w-10 h-10 mb-4 rounded-xl bg-[var(--color-amber-50)] flex items-center justify-center text-[var(--color-amber-700)]">
+              <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0L3.3 9.3a1 1 0 1 1 1.4-1.4L8.7 12l6.6-6.6a1 1 0 0 1 1.4 0z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-[var(--color-navy-700)] text-lg mb-2">{d.title}</h3>
+            <p class="text-[var(--color-ink-muted)] text-sm leading-relaxed">{d.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-bg-soft)]">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Launch timeline</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          Live in 14 days. Leads soon after.
+        </h2>
+      </div>
+      <div class="relative">
+        <div class="absolute left-6 top-2 bottom-2 w-px bg-[var(--color-navy-200)] hidden md:block"></div>
+        <div class="space-y-5">
+          {launchTimeline.map((t, i) => (
+            <div class:list={['relative md:pl-16 reveal', `reveal-delay-${(i % 4) + 1}`]}>
+              <div class="absolute left-0 top-1 hidden md:flex w-12 h-12 rounded-full bg-[var(--color-navy-600)] text-[var(--color-amber-400)] items-center justify-center font-display font-bold text-sm">
+                0{i+1}
+              </div>
+              <div class="p-6 rounded-2xl bg-white border border-[var(--color-navy-100)]">
+                <p class="text-xs uppercase tracking-wider font-semibold text-[var(--color-amber-700)] mb-1">{t.week}</p>
+                <h3 class="font-display font-bold text-[var(--color-navy-700)] text-xl mb-2">{t.title}</h3>
+                <p class="text-[var(--color-ink-muted)] leading-relaxed">{t.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="max-w-2xl mb-12 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Paid Search FAQs</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          Straight answers.
+        </h2>
+      </div>
+      <div class="max-w-3xl space-y-3">
+        {faqs.map((f, i) => (
+          <details class:list={['group rounded-2xl border border-[var(--color-navy-100)] bg-white open:border-[var(--color-amber-300)] open:shadow-lg open:shadow-[#023047]/5 transition-all reveal', `reveal-delay-${(i % 4) + 1}`]}>
+            <summary class="cursor-pointer list-none flex items-start justify-between gap-4 p-6 font-display font-semibold text-[var(--color-navy-700)] text-lg">
+              <span>{f.q}</span>
+              <svg class="w-6 h-6 shrink-0 text-[var(--color-navy-400)] transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="px-6 pb-6 text-[var(--color-ink-muted)] leading-relaxed">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-navy-600)] text-white overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-[400px] h-[400px] rounded-full bg-[var(--color-amber-500)]/10 blur-3xl"></div>
+    <div class="relative mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
+          Free Google Ads audit.
+        </h2>
+        <p class="mt-5 text-white/75 text-lg leading-relaxed">
+          We'll review your current account (or sketch the build if you don't have one) and tell you exactly what we'd change to lower your cost per lead.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <Button href="/contact" variant="amber" size="lg">Get my audit</Button>
+          <a href="/services/seo" class="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/25 text-white font-semibold text-base hover:bg-white/5 transition-all">
+            See SEO →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

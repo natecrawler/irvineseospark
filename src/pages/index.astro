@@ -1,0 +1,360 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+
+const services = [
+  {
+    slug: 'seo',
+    title: 'SEO',
+    tagline: 'Rank for what your customers actually search.',
+    points: ['Technical SEO & site speed', 'Local SEO + Google Business', 'On-page optimization', 'Authority link building'],
+    icon: 'search',
+    badge: 'Long-term growth',
+  },
+  {
+    slug: 'paid-search',
+    title: 'Paid Search',
+    tagline: 'Google Ads built around conversions.',
+    points: ['Campaign strategy & build', 'Conversion tracking', 'Daily bid optimization', 'Landing page CRO'],
+    icon: 'target',
+    badge: 'Fast results',
+  },
+];
+
+const valueProps = [
+  {
+    title: 'Senior strategists, every account',
+    body: 'You\'re not handed off to a junior. A senior specialist owns your account, week to week.',
+    icon: 'user',
+  },
+  {
+    title: 'Revenue-focused reporting',
+    body: 'Monthly reports built around cost per lead, conversions, and revenue — not impressions or rankings.',
+    icon: 'chart',
+  },
+  {
+    title: 'You own everything',
+    body: 'Your accounts, your tracking, your content. If we part ways, you walk away with all of it.',
+    icon: 'lock',
+  },
+  {
+    title: '14 years through every algo update',
+    body: 'Founded in 2011. We\'ve seen Penguin, Panda, BERT, helpful content, AI Overviews — and adapted clients through each.',
+    icon: 'shield',
+  },
+];
+
+const tiers = [
+  {
+    name: 'Growth Accelerator',
+    price: 3000,
+    blurb: 'Built for businesses ready to compete in Orange County.',
+    features: [
+      'SEO or Paid Search (one channel)',
+      'Senior strategist lead',
+      'Monthly performance reports',
+      'Conversion tracking setup',
+      'Quarterly strategy reviews',
+    ],
+    popular: false,
+  },
+  {
+    name: 'Market Dominator',
+    price: 5000,
+    blurb: 'Full-spectrum: SEO + Paid Search, owning every search position.',
+    features: [
+      'SEO + Paid Search (both)',
+      'Senior strategist + analyst',
+      'Bi-weekly performance calls',
+      'Landing page optimization',
+      'Competitor monitoring',
+      'Priority response (24h SLA)',
+    ],
+    popular: true,
+  },
+];
+
+const testimonials = [
+  {
+    quote: 'Inside 60 days we were on the front page for our top three keywords. Inside six months our cost per lead from paid search had dropped 41%. Best decision we\'ve made for marketing in five years.',
+    name: 'Christian I. Knight',
+    role: 'CEO, Knight Capital Partners',
+  },
+  {
+    quote: 'They actually look at the numbers. Every report shows what they did, what worked, what didn\'t, and what\'s next. No fluff, no jargon. We finally know what we\'re paying for.',
+    name: 'Joan E. Chapman',
+    role: 'Owner, Chapman E-commerce',
+  },
+  {
+    quote: 'When Google rolled out the helpful content update, every other site in our space tanked. We held steady. That alone paid for the year.',
+    name: 'Tracy D. Yohe',
+    role: 'Marketing Director, Yohe Group',
+  },
+];
+---
+
+<Layout
+  title="Irvine SEO Spark — SEO & Google Ads Agency in Irvine, CA"
+  description="SEO & Google Ads agency in Irvine, CA. We help Orange County businesses dominate search results with senior strategists, transparent reporting, and revenue-focused execution."
+>
+  <section class="relative overflow-hidden bg-white">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-20 -right-40 w-[600px] h-[600px] rounded-full bg-[var(--color-amber-100)]/60 blur-3xl"></div>
+      <div class="absolute -bottom-40 -left-20 w-[500px] h-[500px] rounded-full bg-[var(--color-navy-50)] blur-3xl"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-6 lg:px-10 pt-20 pb-24 lg:pt-28 lg:pb-32">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--color-amber-50)] border border-[var(--color-amber-200)] text-xs font-semibold text-[var(--color-amber-700)] mb-8">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-amber-500)] animate-pulse"></span>
+            Accepting new clients — Orange County & nationwide
+          </div>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.05] tracking-tight text-[var(--color-navy-700)]">
+            SEO &amp; Google Ads <br class="hidden lg:inline"/>
+            <span class="text-gradient">that drive real revenue.</span>
+          </h1>
+          <p class="mt-7 text-lg lg:text-xl text-[var(--color-ink-muted)] max-w-xl leading-relaxed">
+            Irvine SEO Spark helps Orange County businesses dominate search with data-backed strategy, senior specialists, and reporting tied to revenue — not vanity metrics.
+          </p>
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <Button href="/contact" variant="primary" size="lg">Get a free audit</Button>
+            <Button href="/services" variant="secondary" size="lg">See services</Button>
+          </div>
+
+          <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-[var(--color-ink-subtle)]">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[var(--color-amber-600)]" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1l2.9 6 6.6 1-4.8 4.6 1.1 6.6L10 16l-5.9 3.2L5.2 12.6.4 8l6.6-1L10 1z"/></svg>
+              Since 2011
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[var(--color-amber-600)]" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1l2.9 6 6.6 1-4.8 4.6 1.1 6.6L10 16l-5.9 3.2L5.2 12.6.4 8l6.6-1L10 1z"/></svg>
+              Senior-led accounts
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[var(--color-amber-600)]" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1l2.9 6 6.6 1-4.8 4.6 1.1 6.6L10 16l-5.9 3.2L5.2 12.6.4 8l6.6-1L10 1z"/></svg>
+              Revenue-focused reporting
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative">
+          <div class="relative">
+            <div class="absolute -inset-4 bg-gradient-to-br from-[var(--color-amber-200)] via-[var(--color-amber-100)] to-[var(--color-navy-50)] rounded-3xl blur-2xl opacity-70"></div>
+            <div class="relative rounded-3xl bg-[var(--color-navy-600)] p-8 lg:p-10 text-white overflow-hidden">
+              <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[var(--color-amber-500)]/15 blur-2xl"></div>
+              <p class="text-[var(--color-amber-400)] text-xs uppercase tracking-[0.2em] font-semibold mb-4">Client results</p>
+              <div class="text-5xl lg:text-6xl font-display font-extrabold text-[var(--color-amber-400)] mb-3"
+                   data-counter="312" data-prefix="+" data-suffix="%" data-duration="1800">+312%</div>
+              <p class="text-white/80 leading-relaxed text-sm mb-6">
+                average organic traffic lift across clients in their first 6 months of SEO.
+              </p>
+              <div class="grid grid-cols-2 gap-3 pt-6 border-t border-white/10">
+                <div>
+                  <div class="text-2xl font-display font-extrabold text-white" data-counter="14" data-suffix=" days" data-duration="1400">14 days</div>
+                  <p class="text-white/55 text-xs mt-1">to first paid lead</p>
+                </div>
+                <div>
+                  <div class="text-2xl font-display font-extrabold text-white" data-counter="38" data-prefix="-" data-suffix="%" data-duration="1800">-38%</div>
+                  <p class="text-white/55 text-xs mt-1">CPL reduction month 1</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-bg-soft)] border-y border-[var(--color-navy-100)]">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-14">
+      <p class="text-center text-[var(--color-ink-subtle)] text-xs font-semibold uppercase tracking-[0.25em] mb-8 reveal">
+        Trusted by businesses across Orange County since 2011
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 items-center">
+        {Array.from({length: 5}).map((_, i) => (
+          <div class:list={['flex items-center justify-center reveal', `reveal-delay-${(i % 4) + 1}`]}>
+            <div class="font-display font-bold text-[var(--color-navy-300)] text-lg tracking-tight opacity-80">
+              CLIENT {i+1}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">What we do</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          Two channels. <span class="text-gradient">Built around your revenue.</span>
+        </h2>
+        <p class="mt-5 text-[var(--color-ink-muted)] leading-relaxed">
+          We focus on what actually moves the needle for local businesses — and skip the bloated retainers full of services you don\'t need.
+        </p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-6">
+        {services.map((s, i) => (
+          <a
+            href={`/services/${s.slug}`}
+            class:list={['group relative p-8 lg:p-10 rounded-3xl bg-white border border-[var(--color-navy-100)] hover:border-[var(--color-amber-400)] hover:shadow-2xl hover:shadow-[#023047]/8 hover:-translate-y-1 transition-all reveal', `reveal-delay-${i + 1}`]}
+          >
+            <div class="flex items-start justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-[var(--color-navy-50)] flex items-center justify-center text-[var(--color-navy-600)]">
+                {s.icon === 'search' && <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>}
+                {s.icon === 'target' && <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>}
+              </div>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--color-amber-50)] border border-[var(--color-amber-200)] text-[var(--color-amber-700)] text-xs font-semibold">
+                {s.badge}
+              </span>
+            </div>
+            <p class="text-[var(--color-amber-700)] text-sm font-semibold mb-2">{s.tagline}</p>
+            <h3 class="text-2xl font-display font-bold text-[var(--color-navy-700)] mb-5">{s.title}</h3>
+            <ul class="space-y-2.5 mb-7">
+              {s.points.map((p) => (
+                <li class="text-[var(--color-ink)] text-sm flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-0.5 text-[var(--color-amber-600)] shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0L3.3 9.3a1 1 0 1 1 1.4-1.4L8.7 12l6.6-6.6a1 1 0 0 1 1.4 0z"/></svg>
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <span class="inline-flex items-center gap-1.5 text-[var(--color-navy-600)] font-semibold group-hover:text-[var(--color-amber-700)] transition-colors">
+              Learn more
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-bg-soft)]">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Why us</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          Boring sounds easy. <span class="text-gradient">Boring is rare.</span>
+        </h2>
+        <p class="mt-5 text-[var(--color-ink-muted)] leading-relaxed">
+          What "boring" looks like: senior people, clear reports, no surprises. Most agencies can\'t pull it off — because most agencies aren\'t built that way.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {valueProps.map((v, i) => (
+          <div class:list={['p-6 rounded-2xl bg-white border border-[var(--color-navy-100)] reveal', `reveal-delay-${i + 1}`]}>
+            <div class="w-10 h-10 mb-4 rounded-xl bg-[var(--color-amber-50)] flex items-center justify-center text-[var(--color-amber-700)]">
+              {v.icon === 'user' && <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7" stroke-linecap="round"/></svg>}
+              {v.icon === 'chart' && <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 17 9 11l4 4 8-8" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 7h-6m6 0v6" stroke-linecap="round"/></svg>}
+              {v.icon === 'lock' && <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>}
+              {v.icon === 'shield' && <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5l-8-3z" stroke-linejoin="round"/></svg>}
+            </div>
+            <h3 class="font-display font-bold text-[var(--color-navy-700)] text-base mb-2">{v.title}</h3>
+            <p class="text-[var(--color-ink-muted)] text-sm leading-relaxed">{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Pricing</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          Simple, monthly, no surprises.
+        </h2>
+        <p class="mt-5 text-[var(--color-ink-muted)] leading-relaxed">
+          Flat management fees. No percentage-of-ad-spend games. Cancel anytime — no annual contracts.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        {tiers.map((tier, i) => (
+          <div class:list={[
+            'relative p-8 lg:p-10 rounded-3xl reveal',
+            `reveal-delay-${i + 1}`,
+            tier.popular
+              ? 'bg-[var(--color-navy-600)] text-white border border-[var(--color-navy-500)] shadow-2xl shadow-[#023047]/15'
+              : 'bg-white text-[var(--color-ink)] border border-[var(--color-navy-100)]'
+          ]}>
+            {tier.popular && (
+              <span class="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--color-amber-500)] text-[var(--color-navy-700)] text-xs font-bold uppercase tracking-wider">
+                Most popular
+              </span>
+            )}
+            <h3 class:list={['font-display font-bold text-2xl mb-2', tier.popular ? 'text-white' : 'text-[var(--color-navy-700)]']}>{tier.name}</h3>
+            <p class:list={['text-sm mb-6 leading-relaxed', tier.popular ? 'text-white/70' : 'text-[var(--color-ink-muted)]']}>{tier.blurb}</p>
+            <div class="flex items-baseline gap-1 mb-8">
+              <span class:list={['text-5xl font-display font-extrabold', tier.popular ? 'text-[var(--color-amber-400)]' : 'text-[var(--color-navy-700)]']}>${tier.price.toLocaleString()}</span>
+              <span class:list={['text-sm', tier.popular ? 'text-white/55' : 'text-[var(--color-ink-subtle)]']}>/month</span>
+            </div>
+            <ul class="space-y-3 mb-8">
+              {tier.features.map((f) => (
+                <li class="flex items-start gap-2.5 text-sm">
+                  <svg class:list={['w-4 h-4 mt-0.5 shrink-0', tier.popular ? 'text-[var(--color-amber-400)]' : 'text-[var(--color-amber-600)]']} viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0L3.3 9.3a1 1 0 1 1 1.4-1.4L8.7 12l6.6-6.6a1 1 0 0 1 1.4 0z"/></svg>
+                  <span class={tier.popular ? 'text-white/90' : 'text-[var(--color-ink)]'}>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="/contact" class:list={[
+              'block text-center px-6 py-3.5 rounded-full font-semibold transition-all',
+              tier.popular
+                ? 'bg-[var(--color-amber-500)] text-[var(--color-navy-700)] hover:bg-[var(--color-amber-400)]'
+                : 'bg-[var(--color-navy-600)] text-white hover:bg-[var(--color-navy-500)]'
+            ]}>
+              Start with {tier.name.split(' ')[0]}
+            </a>
+          </div>
+        ))}
+      </div>
+      <p class="text-center mt-10 text-[var(--color-ink-subtle)] text-sm reveal">
+        Custom scope? <a href="/contact" class="text-[var(--color-navy-600)] font-semibold underline underline-offset-4 hover:text-[var(--color-amber-700)] transition-colors">Talk to us →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-bg-soft)]">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Clients</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          Real results, real business owners.
+        </h2>
+      </div>
+      <div class="grid lg:grid-cols-3 gap-6">
+        {testimonials.map((t, i) => (
+          <figure class:list={['relative p-8 rounded-2xl bg-white border border-[var(--color-navy-100)] reveal', `reveal-delay-${i + 1}`]}>
+            <svg class="w-8 h-8 text-[var(--color-amber-500)] mb-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm10 0h3l2-4V7h-6v6h3z"/></svg>
+            <blockquote class="text-[var(--color-ink)] leading-relaxed mb-6">"{t.quote}"</blockquote>
+            <figcaption class="pt-5 border-t border-[var(--color-navy-100)]">
+              <div class="font-display font-bold text-[var(--color-navy-700)]">{t.name}</div>
+              <div class="text-[var(--color-ink-subtle)] text-sm">{t.role}</div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-navy-600)] text-white overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-[400px] h-[400px] rounded-full bg-[var(--color-amber-500)]/10 blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-32 w-[420px] h-[420px] rounded-full bg-white/5 blur-3xl"></div>
+    <div class="relative mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+          Ready to <span class="text-[var(--color-amber-400)]">spark some growth?</span>
+        </h2>
+        <p class="mt-5 text-white/75 text-lg leading-relaxed">
+          Free 30-minute consultation and audit. We'll show you exactly what's working, what's not, and what we'd do differently — whether you hire us or not.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <Button href="/contact" variant="amber" size="lg">Get my free audit</Button>
+          <a href="tel:+19497796120" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/25 text-white font-semibold text-base hover:bg-white/5 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            (949) 779-6120
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

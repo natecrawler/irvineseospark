@@ -1,0 +1,206 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+
+const services = [
+  {
+    slug: 'seo',
+    title: 'SEO',
+    tagline: 'Rank for what your customers actually search.',
+    desc: 'Long-term organic growth that compounds. Technical SEO, on-page optimization, and local SEO built for Orange County businesses that want to own Page 1.',
+    points: [
+      'Technical SEO & site speed',
+      'Keyword & intent research',
+      'On-page optimization',
+      'Local SEO + Google Business',
+      'Authority link building',
+      'Transparent monthly reporting',
+    ],
+    bestFor: 'Businesses planning 12+ month growth with the highest long-term ROI per dollar.',
+    icon: 'search',
+  },
+  {
+    slug: 'paid-search',
+    title: 'Paid Search',
+    tagline: 'Google Ads that pay for themselves.',
+    desc: 'Conversion-first Google Ads campaigns. We optimize toward revenue, not vanity metrics — and you see every dollar of spend, click, and lead in the report.',
+    points: [
+      'Campaign strategy & build',
+      'Conversion tracking setup',
+      'Daily bid & budget management',
+      'Landing page CRO',
+      'A/B ad testing',
+      'ROAS-focused reporting',
+    ],
+    bestFor: 'Businesses that need leads this month, not in six months.',
+    icon: 'target',
+  },
+];
+
+const process = [
+  { n: '01', title: 'Discovery call', body: 'A 30-minute call to understand your business, goals, and the customer you want more of.' },
+  { n: '02', title: 'Audit & strategy', body: 'Full audit of your current performance plus competitor analysis. You get the strategy whether you hire us or not.' },
+  { n: '03', title: 'Execution', body: 'A senior specialist owns your account — not a junior with a checklist. Real work, every week.' },
+  { n: '04', title: 'Report & iterate', body: 'Monthly reports tied to revenue, not impressions. Clear next steps every time.' },
+];
+
+const faqs = [
+  {
+    q: 'SEO or Paid Search — which should I start with?',
+    a: 'If you need leads this month, paid search. If you want compounding growth that lowers your cost per lead over 12+ months, SEO. Most clients eventually run both — paid search funds the SEO ramp, and SEO gradually lowers paid search dependence.',
+  },
+  {
+    q: 'How long until I see results?',
+    a: 'Paid search delivers leads in the first week of campaigns going live. SEO is slower by nature — expect early ranking movement at 60–90 days and meaningful traffic lift at 4–6 months.',
+  },
+  {
+    q: 'Do you work with businesses outside Irvine?',
+    a: 'Yes. We\'re based in Irvine and specialize in Orange County local SEO, but we also serve clients across California and nationally.',
+  },
+  {
+    q: 'What does it cost?',
+    a: 'Pricing depends on your market, competition, and scope. Discovery calls and audits are free — we\'ll only quote when we know exactly what your business needs.',
+  },
+];
+---
+
+<Layout
+  title="SEO & Paid Search Services in Irvine, CA"
+  description="SEO and Google Ads services in Irvine, CA. Conversion-focused campaigns and long-term organic growth for Orange County businesses. Senior strategists, transparent reporting."
+>
+  <section class="relative overflow-hidden bg-[var(--color-navy-600)] text-white">
+    <div class="absolute inset-0 pointer-events-none section-grid-bg opacity-20"></div>
+    <div class="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-[var(--color-amber-500)]/10 blur-3xl"></div>
+    <div class="relative mx-auto max-w-7xl px-6 lg:px-10 pt-20 pb-20 lg:pt-28 lg:pb-24">
+      <div class="max-w-3xl">
+        <p class="text-[var(--color-amber-400)] font-semibold text-xs uppercase tracking-[0.2em] mb-5">Services</p>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
+          Two channels. <span class="text-[var(--color-amber-400)]">One outcome: revenue.</span>
+        </h1>
+        <p class="mt-7 text-lg text-white/75 max-w-2xl leading-relaxed">
+          We don't do dozens of services — we do the two that drive Orange County businesses forward. SEO for compounding long-term growth, Paid Search for revenue this month. Both executed by senior specialists, reported in numbers that matter.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <Button href="#services" variant="amber" size="lg">Compare services</Button>
+          <a href="/contact" class="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/25 text-white font-semibold text-base hover:bg-white/5 transition-all">
+            Get a free audit
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="relative bg-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-8">
+        {services.map((s, i) => (
+          <div class:list={['group relative p-8 lg:p-10 rounded-3xl bg-white border border-[var(--color-navy-100)] hover:border-[var(--color-amber-400)] hover:shadow-2xl hover:shadow-[#023047]/8 transition-all reveal', `reveal-delay-${i + 1}`]}>
+            <div class="flex items-start justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-[var(--color-navy-50)] flex items-center justify-center text-[var(--color-navy-600)]">
+                {s.icon === 'search' && <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7" stroke-linecap="round"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>}
+                {s.icon === 'target' && <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>}
+              </div>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--color-amber-50)] border border-[var(--color-amber-200)] text-[var(--color-amber-700)] text-xs font-semibold">
+                {s.slug === 'seo' ? 'Long-term growth' : 'Fast results'}
+              </span>
+            </div>
+            <p class="text-[var(--color-amber-700)] text-sm font-semibold mb-2">{s.tagline}</p>
+            <h2 class="text-3xl font-display font-bold text-[var(--color-navy-700)] mb-4">{s.title}</h2>
+            <p class="text-[var(--color-ink-muted)] leading-relaxed mb-6">{s.desc}</p>
+
+            <p class="text-xs uppercase tracking-wider font-semibold text-[var(--color-navy-500)] mb-3">What's included</p>
+            <ul class="space-y-2.5 mb-7">
+              {s.points.map((p) => (
+                <li class="text-[var(--color-ink)] text-sm flex items-start gap-2.5">
+                  <svg class="w-4 h-4 mt-0.5 text-[var(--color-amber-600)] shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0L3.3 9.3a1 1 0 1 1 1.4-1.4L8.7 12l6.6-6.6a1 1 0 0 1 1.4 0z"/></svg>
+                  {p}
+                </li>
+              ))}
+            </ul>
+
+            <div class="rounded-xl bg-[var(--color-navy-50)] border border-[var(--color-navy-100)] p-4 mb-7">
+              <p class="text-xs uppercase tracking-wider font-semibold text-[var(--color-navy-500)] mb-1">Best for</p>
+              <p class="text-sm text-[var(--color-navy-700)]">{s.bestFor}</p>
+            </div>
+
+            <a href={`/services/${s.slug}`} class="inline-flex items-center gap-1.5 text-[var(--color-navy-600)] font-semibold group-hover:text-[var(--color-amber-700)] transition-colors">
+              See full {s.title} details
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-center mt-10 text-[var(--color-ink-subtle)] text-sm reveal">
+        Most clients eventually run both. <a href="/contact" class="text-[var(--color-navy-600)] font-semibold underline underline-offset-4 hover:text-[var(--color-amber-700)] transition-colors">Talk to us about the right mix →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-bg-soft)]">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">How we work</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          A clear path from kickoff to revenue.
+        </h2>
+        <p class="mt-5 text-[var(--color-ink-muted)] leading-relaxed">
+          No black boxes, no surprises. The same process whether you're running SEO, Paid Search, or both.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {process.map((step, i) => (
+          <div class:list={['p-6 rounded-2xl bg-white border border-[var(--color-navy-100)] reveal', `reveal-delay-${i + 1}`]}>
+            <div class="text-4xl font-display font-extrabold text-gradient mb-4">{step.n}</div>
+            <h3 class="text-lg font-display font-bold text-[var(--color-navy-700)] mb-2">{step.title}</h3>
+            <p class="text-[var(--color-ink-muted)] text-sm leading-relaxed">{step.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-white">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="max-w-2xl mb-12 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Common questions</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          Answers before you call.
+        </h2>
+      </div>
+      <div class="max-w-3xl space-y-3">
+        {faqs.map((f, i) => (
+          <details class:list={['group rounded-2xl border border-[var(--color-navy-100)] bg-white open:border-[var(--color-amber-300)] open:shadow-lg open:shadow-[#023047]/5 transition-all reveal', `reveal-delay-${(i % 4) + 1}`]}>
+            <summary class="cursor-pointer list-none flex items-start justify-between gap-4 p-6 font-display font-semibold text-[var(--color-navy-700)] text-lg">
+              <span>{f.q}</span>
+              <svg class="w-6 h-6 shrink-0 text-[var(--color-navy-400)] transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+            </summary>
+            <div class="px-6 pb-6 text-[var(--color-ink-muted)] leading-relaxed">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-navy-600)] text-white overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-[400px] h-[400px] rounded-full bg-[var(--color-amber-500)]/10 blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-32 w-[420px] h-[420px] rounded-full bg-white/5 blur-3xl"></div>
+    <div class="relative mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
+          Not sure which is right for you?
+        </h2>
+        <p class="mt-5 text-white/75 text-lg leading-relaxed">
+          Get a free 30-minute audit. We'll look at your site, your competitors, and your goals — and tell you whether SEO, Paid Search, or both is the smartest play.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <Button href="/contact" variant="amber" size="lg">Book a free audit</Button>
+          <a href="tel:+19497796120" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/25 text-white font-semibold text-base hover:bg-white/5 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            (949) 779-6120
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

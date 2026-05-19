@@ -1,0 +1,30 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'amber';
+  size?: 'md' | 'lg';
+  type?: 'button' | 'submit';
+  class?: string;
+}
+
+const { href, variant = 'primary', size = 'md', type = 'button', class: extraClass = '' } = Astro.props;
+
+const base = 'inline-flex items-center justify-center font-semibold rounded-full transition-all whitespace-nowrap';
+const sizes = {
+  md: 'px-6 py-3 text-sm',
+  lg: 'px-8 py-4 text-base',
+};
+const variants = {
+  primary: 'bg-[var(--color-navy-600)] text-white shadow-lg shadow-[#023047]/15 hover:bg-[var(--color-navy-500)] hover:shadow-[#023047]/25 hover:-translate-y-0.5',
+  amber: 'bg-[var(--color-amber-500)] text-[var(--color-navy-700)] shadow-lg shadow-amber-500/25 hover:bg-[var(--color-amber-400)] hover:shadow-amber-500/40 hover:-translate-y-0.5',
+  secondary: 'bg-white border border-[var(--color-navy-100)] text-[var(--color-navy-600)] hover:bg-[var(--color-navy-50)] hover:border-[var(--color-navy-200)]',
+  ghost: 'text-[var(--color-navy-600)] hover:bg-[var(--color-navy-50)]',
+};
+const classes = `${base} ${sizes[size]} ${variants[variant]} ${extraClass}`;
+---
+
+{href ? (
+  <a href={href} class={classes}><slot /></a>
+) : (
+  <button type={type} class={classes}><slot /></button>
+)}

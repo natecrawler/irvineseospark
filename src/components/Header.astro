@@ -1,0 +1,133 @@
+---
+const pathname = Astro.url.pathname;
+const isActive = (href: string) => {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href);
+};
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services', hasSubmenu: true },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const services = [
+  {
+    slug: 'seo',
+    label: 'SEO',
+    sub: 'Rank on Google for the searches that bring in revenue.',
+  },
+  {
+    slug: 'paid-search',
+    label: 'Paid Search',
+    sub: 'Google Ads campaigns built around conversions, not clicks.',
+  },
+];
+---
+
+<header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 border-b border-[var(--color-ink-faint)]">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10 h-20 flex items-center justify-between gap-8">
+    <a href="/" class="flex items-center gap-3 shrink-0" aria-label="Irvine SEO Spark home">
+      <span class="w-11 h-11 rounded-xl bg-[var(--color-navy-600)] flex items-center justify-center text-[var(--color-amber-500)] font-display font-bold text-xl">
+        i
+      </span>
+      <span class="font-display font-bold text-[var(--color-navy-700)] text-lg tracking-tight hidden sm:inline">
+        Irvine SEO Spark
+      </span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
+      {links.map(({ href, label, hasSubmenu }) => (
+        <div class="relative group">
+          <a
+            href={href}
+            class:list={[
+              'px-4 py-2 rounded-full text-sm font-medium transition-colors',
+              isActive(href)
+                ? 'text-[var(--color-navy-700)]'
+                : 'text-[var(--color-ink-muted)] hover:text-[var(--color-navy-700)]',
+            ]}
+          >
+            {label}
+            {hasSubmenu && (
+              <svg class="inline-block w-3 h-3 ml-1 -mt-0.5" viewBox="0 0 12 12" fill="none">
+                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            )}
+          </a>
+          {hasSubmenu && (
+            <div class="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+              <div class="bg-white border border-[var(--color-navy-100)] rounded-2xl p-2 min-w-[300px] shadow-xl shadow-[#023047]/10">
+                {services.map((s) => (
+                  <a href={`/services/${s.slug}`} class="block px-4 py-3 rounded-xl hover:bg-[var(--color-navy-50)] transition-colors">
+                    <div class="font-display font-semibold text-[var(--color-navy-700)] text-sm">{s.label}</div>
+                    <div class="text-[var(--color-ink-subtle)] text-xs mt-0.5">{s.sub}</div>
+                  </a>
+                ))}
+                <div class="my-1 border-t border-[var(--color-ink-faint)]"></div>
+                <a href="/services" class="block px-4 py-2 text-xs text-[var(--color-navy-600)] hover:text-[var(--color-navy-500)] font-semibold">
+                  View all services →
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="tel:+19497796120"
+        class="hidden lg:inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-navy-700)] transition-colors group"
+        aria-label="Call Irvine SEO Spark"
+      >
+        <span class="w-7 h-7 flex items-center justify-center rounded-full bg-[var(--color-amber-100)] text-[var(--color-amber-700)] group-hover:bg-[var(--color-amber-200)] transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </span>
+        (949) 779-6120
+      </a>
+      <a
+        href="/contact"
+        class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[var(--color-navy-600)] text-white text-sm font-semibold shadow-lg shadow-[#023047]/15 hover:bg-[var(--color-navy-500)] transition-colors"
+      >
+        Get a Quote
+      </a>
+      <button
+        type="button"
+        class="lg:hidden p-2 text-[var(--color-navy-700)]"
+        aria-label="Toggle menu"
+        data-menu-toggle
+      >
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="lg:hidden hidden border-t border-[var(--color-ink-faint)] bg-white" data-mobile-menu>
+    <nav class="px-6 py-4 flex flex-col gap-1" aria-label="Mobile">
+      {links.map(({ href, label }) => (
+        <a href={href} class="px-3 py-2.5 rounded-lg text-[var(--color-ink-muted)] hover:text-[var(--color-navy-700)] hover:bg-[var(--color-navy-50)] font-medium">
+          {label}
+        </a>
+      ))}
+      <a href="tel:+19497796120" class="mt-3 px-3 py-2.5 rounded-lg flex items-center gap-2.5 text-[var(--color-ink-muted)] hover:bg-[var(--color-navy-50)] font-semibold">
+        <svg class="w-4 h-4 text-[var(--color-amber-600)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        (949) 779-6120
+      </a>
+      <a href="/contact" class="mt-2 px-5 py-3 rounded-full bg-[var(--color-navy-600)] text-center text-white font-semibold">
+        Get a Quote
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const menu = document.querySelector('[data-mobile-menu]');
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>
