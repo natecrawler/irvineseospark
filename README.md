@@ -32,7 +32,6 @@ The whole site is plain Astro + Tailwind. Tell Claude Code what to change in nat
 Common edits:
 
 - **Client results:** edit `src/data/results.ts`. The home page and both service pages read from it.
-- **Testimonials:** add real client quotes to `src/data/testimonials.ts`. The home page section appears automatically once the list is not empty.
 - **Change contact info:** search-and-replace in `src/components/Footer.astro`, `src/pages/contact.astro`, and the JSON-LD block in `src/layouts/Layout.astro`.
 - **Add a service detail page:** create `src/pages/services/<slug>.astro` (copy from `seo.astro`), then add a card to `src/pages/services/index.astro` and a link to the Header submenu.
 - **Tune brand colors / fonts:** edit `src/styles/global.css` design tokens at the top.

@@ -3,7 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import ResultsGrid from '../components/ResultsGrid.astro';
 import { featuredResults } from '../data/results';
-import { testimonials } from '../data/testimonials';
 
 const services = [
   {
@@ -216,31 +215,6 @@ const heroStats = [
       <ResultsGrid results={featuredResults} />
     </div>
   </section>
-
-  {testimonials.length > 0 && (
-    <section class="relative bg-white border-b border-[var(--color-navy-100)]">
-      <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
-        <div class="max-w-2xl mb-14 reveal">
-          <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Clients</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
-            What our clients say.
-          </h2>
-        </div>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonials.map((t, i) => (
-            <figure class:list={['relative p-8 rounded-2xl bg-white border border-[var(--color-navy-100)] reveal', `reveal-delay-${(i % 3) + 1}`]}>
-              <svg class="w-8 h-8 text-[var(--color-amber-500)] mb-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm10 0h3l2-4V7h-6v6h3z"/></svg>
-              <blockquote class="text-[var(--color-ink)] leading-relaxed mb-6">"{t.quote}"</blockquote>
-              <figcaption class="pt-5 border-t border-[var(--color-navy-100)]">
-                <div class="font-display font-bold text-[var(--color-navy-700)]">{t.name}</div>
-                {t.role && <div class="text-[var(--color-ink-subtle)] text-sm">{t.role}</div>}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
 
   <section class="relative bg-white">
     <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
