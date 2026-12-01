@@ -8,6 +8,7 @@ interface Props {
   description?: string;
   canonical?: string;
   ogImage?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   description = "SEO & Google Ads agency in Irvine, CA. We help Orange County businesses dominate search results with data-backed strategies and transparent reporting.",
   canonical,
   ogImage = '/og-default.png',
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = title.includes('Irvine SEO Spark') ? title : `${title} | Irvine SEO Spark`;
@@ -32,6 +34,7 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toStri
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
@@ -46,7 +49,7 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toStri
     <meta name="twitter:image" content={new URL(ogImage, Astro.site).toString()} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,10 +64,9 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toStri
       "@type": "ProfessionalService",
       "@id": "https://irvineseospark.com",
       "name": "Irvine SEO Spark",
-      "image": "https://irvineseospark.com/logo.png",
+      "image": "https://irvineseospark.com/og-default.png",
       "url": "https://irvineseospark.com",
       "telephone": "+1-949-779-6120",
-      "email": "contact@irvineseospark.com",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "4811 Lori Ann Ln",
@@ -81,8 +83,6 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toStri
         { "@type": "AdministrativeArea", "name": "Orange County" }
       ],
       "priceRange": "$$$",
-      "founder": { "@type": "Person", "name": "Suzan Boiler" },
-      "foundingDate": "2011",
       "description": "Irvine SEO Spark helps local businesses dominate their market with data-backed digital strategies — SEO and Google Ads built for measurable ROI."
     })} />
   </head>

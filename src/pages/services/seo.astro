@@ -29,11 +29,18 @@ const deliverables = [
   },
 ];
 
+const highlights = [
+  { label: 'Local', body: 'Map Pack and "near me" visibility across Orange County' },
+  { label: 'Technical', body: 'Speed, crawlability, and schema done right' },
+  { label: 'Content', body: 'Pages mapped to real buyer intent' },
+  { label: 'Reporting', body: 'Monthly reports tied to leads and revenue' },
+];
+
 const timeline = [
   { month: 'Month 1', title: 'Audit & foundation', body: 'Full technical audit, keyword strategy, content gap analysis. Fix the issues holding your site back today.' },
   { month: 'Month 2–3', title: 'On-page & local', body: 'Optimize core pages, build out service/location pages, dial in Google Business Profile and citations.' },
   { month: 'Month 4–6', title: 'Content & authority', body: 'Publish ranking content, earn quality backlinks, expand keyword footprint. Early ranking wins start compounding.' },
-  { month: 'Month 6+', title: 'Compound growth', body: 'Rankings stabilize on page 1 for primary terms. Cost-per-lead drops as organic traffic scales. We expand to adjacent markets.' },
+  { month: 'Month 6+', title: 'Compound growth', body: 'The goal by this point: page-one rankings for your primary terms and a falling cost per lead as organic traffic scales. From here we expand into adjacent keywords and markets.' },
 ];
 
 const faqs = [
@@ -75,22 +82,12 @@ const faqs = [
         </div>
         <div class="lg:col-span-5">
           <div class="grid grid-cols-2 gap-4">
-            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]" data-counter="312" data-prefix="+" data-suffix="%" data-duration="1800">+312%</div>
-              <p class="text-white/60 text-xs mt-1">avg. organic traffic lift in 6 months</p>
-            </div>
-            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]" data-counter="47" data-prefix="" data-suffix="%" data-duration="1800">47%</div>
-              <p class="text-white/60 text-xs mt-1">lower cost-per-lead vs. paid search</p>
-            </div>
-            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]" data-counter="14" data-prefix="" data-suffix=" yrs" data-duration="1400">14 yrs</div>
-              <p class="text-white/60 text-xs mt-1">since 2011, through every algo update</p>
-            </div>
-            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]">100%</div>
-              <p class="text-white/60 text-xs mt-1">senior strategists, no junior account managers</p>
-            </div>
+            {highlights.map((h) => (
+              <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                <div class="text-2xl font-display font-extrabold text-[var(--color-amber-400)]">{h.label}</div>
+                <p class="text-white/60 text-xs mt-1 leading-relaxed">{h.body}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

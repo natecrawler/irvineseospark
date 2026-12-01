@@ -29,18 +29,24 @@ const deliverables = [
   },
 ];
 
+const highlights = [
+  { label: 'Intent', body: 'Campaigns structured around what buyers actually search' },
+  { label: 'Tracking', body: 'Conversions measured before budgets scale' },
+  { label: 'Testing', body: 'Ads and landing pages tested continuously' },
+  { label: 'Reporting', body: 'Cost per lead and revenue, not impressions' },
+];
+
 const launchTimeline = [
-  { week: 'Week 1', title: 'Strategy & tracking', body: 'Account audit (or fresh build), conversion tracking installed and verified, keyword and competitor research, ad copy drafted.' },
-  { week: 'Week 2', title: 'Launch', body: 'Campaigns live. Conservative bids while we gather data. You start getting leads in days, not months.' },
-  { week: 'Week 3–4', title: 'Optimize', body: 'Negative keywords added, weak ads paused, budget moved to winners. Cost per lead starts dropping.' },
-  { week: 'Month 2+', title: 'Scale', body: 'Smart bidding ramped, landing pages tested, ad spend scaled to your target CPL. Ongoing weekly optimization.' },
+  { week: 'Step 1', title: 'Strategy & tracking', body: 'Account audit (or fresh build), conversion tracking installed and verified, keyword and competitor research, ad copy drafted.' },
+  { week: 'Step 2', title: 'Launch', body: 'Campaigns go live with conservative bids while we gather real search and conversion data.' },
+  { week: 'Step 3', title: 'Optimize', body: 'Negative keywords added, weak ads paused, budget moved to what is working. The aim: a steadily falling cost per lead.' },
+  { week: 'Step 4', title: 'Scale', body: 'Bidding strategies tuned, landing pages tested, and spend scaled toward your target cost per lead. Optimization never stops.' },
 ];
 
 const faqs = [
-  { q: 'What\'s the minimum ad spend?', a: 'We recommend $2,000+/month in ad spend for local Orange County campaigns — below that, you don\'t get enough data to optimize. For competitive markets or broader geographies, $5,000+ is the floor.' },
-  { q: 'Will I see leads in the first week?', a: 'Usually yes. Campaigns launch in week two, and leads typically come in within days. Cost-per-lead is highest in weeks 1–3 and drops as we optimize.' },
-  { q: 'Do you charge a percentage of ad spend?', a: 'No. Flat management fee. Performance-based fees create incentive to spend your budget regardless of return — we\'d rather earn the renewal on results.' },
-  { q: 'Can I keep my existing Google Ads account?', a: 'Yes. You own your account, always. We get manager-level access, work in your account, and you keep the data and history when we part ways.' },
+  { q: 'How much should I budget for ads?', a: 'It depends on your market, your competition, and your goals. After a free strategy call we\'ll recommend a starting budget based on what clicks actually cost in your industry and area.' },
+  { q: 'How soon will I see results?', a: 'Paid search is the fastest channel we offer — campaigns can start driving traffic as soon as they go live. The first few weeks are about gathering data and tightening targeting, and performance improves from there.' },
+  { q: 'Can I keep my existing Google Ads account?', a: 'Yes. We can audit and rebuild inside the account you already have, so your history and data stay with you.' },
 ];
 ---
 
@@ -75,22 +81,12 @@ const faqs = [
         </div>
         <div class="lg:col-span-5">
           <div class="grid grid-cols-2 gap-4">
-            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]" data-counter="14" data-prefix="" data-suffix=" days" data-duration="1400">14 days</div>
-              <p class="text-white/60 text-xs mt-1">avg. time to first qualified lead</p>
-            </div>
-            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]" data-counter="38" data-prefix="-" data-suffix="%" data-duration="1800">-38%</div>
-              <p class="text-white/60 text-xs mt-1">avg. CPL reduction in month 1</p>
-            </div>
-            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]">Flat</div>
-              <p class="text-white/60 text-xs mt-1">management fee — no % of spend</p>
-            </div>
-            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <div class="text-3xl font-display font-extrabold text-[var(--color-amber-400)]">You</div>
-              <p class="text-white/60 text-xs mt-1">always own the Google Ads account</p>
-            </div>
+            {highlights.map((h) => (
+              <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                <div class="text-2xl font-display font-extrabold text-[var(--color-amber-400)]">{h.label}</div>
+                <p class="text-white/60 text-xs mt-1 leading-relaxed">{h.body}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -124,7 +120,7 @@ const faqs = [
       <div class="max-w-2xl mb-14 reveal">
         <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Launch timeline</p>
         <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
-          Live in 14 days. Leads soon after.
+          From kickoff to live campaigns.
         </h2>
       </div>
       <div class="relative">

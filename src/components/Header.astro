@@ -32,7 +32,7 @@ const services = [
       <span class="w-11 h-11 rounded-xl bg-[var(--color-navy-600)] flex items-center justify-center text-[var(--color-amber-500)] font-display font-bold text-xl">
         i
       </span>
-      <span class="font-display font-bold text-[var(--color-navy-700)] text-lg tracking-tight hidden sm:inline">
+      <span class="font-display font-bold text-[var(--color-navy-700)] text-lg tracking-tight whitespace-nowrap hidden sm:inline">
         Irvine SEO Spark
       </span>
     </a>
@@ -43,7 +43,7 @@ const services = [
           <a
             href={href}
             class:list={[
-              'px-4 py-2 rounded-full text-sm font-medium transition-colors',
+              'px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap',
               isActive(href)
                 ? 'text-[var(--color-navy-700)]'
                 : 'text-[var(--color-ink-muted)] hover:text-[var(--color-navy-700)]',
@@ -79,7 +79,7 @@ const services = [
     <div class="flex items-center gap-3">
       <a
         href="tel:+19497796120"
-        class="hidden lg:inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-navy-700)] transition-colors group"
+        class="hidden xl:inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm font-semibold whitespace-nowrap text-[var(--color-ink-muted)] hover:text-[var(--color-navy-700)] transition-colors group"
         aria-label="Call Irvine SEO Spark"
       >
         <span class="w-7 h-7 flex items-center justify-center rounded-full bg-[var(--color-amber-100)] text-[var(--color-amber-700)] group-hover:bg-[var(--color-amber-200)] transition-colors">
@@ -89,7 +89,7 @@ const services = [
       </a>
       <a
         href="/contact"
-        class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[var(--color-navy-600)] text-white text-sm font-semibold shadow-lg shadow-[#023047]/15 hover:bg-[var(--color-navy-500)] transition-colors"
+        class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[var(--color-navy-600)] text-white text-sm font-semibold whitespace-nowrap shadow-lg shadow-[#023047]/15 hover:bg-[var(--color-navy-500)] transition-colors"
       >
         Get a Quote
       </a>
