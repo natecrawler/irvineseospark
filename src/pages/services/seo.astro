@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/Button.astro';
+import ResultsGrid from '../../components/ResultsGrid.astro';
+import { seoResults } from '../../data/results';
 
 const deliverables = [
   {
@@ -30,10 +32,10 @@ const deliverables = [
 ];
 
 const highlights = [
-  { label: 'Local', body: 'Map Pack and "near me" visibility across Orange County' },
-  { label: 'Technical', body: 'Speed, crawlability, and schema done right' },
-  { label: 'Content', body: 'Pages mapped to real buyer intent' },
-  { label: 'Reporting', body: 'Monthly reports tied to leads and revenue' },
+  { label: '+54%', body: 'non-brand search clicks for a dental practice in 9 months' },
+  { label: '14 → 41', body: 'non-brand keywords in the top 3 for a personal injury law firm in 12 months' },
+  { label: '+41%', body: 'Google Business Profile calls for the same dental practice' },
+  { label: '+67%', body: 'signed cases from organic search for the same law firm' },
 ];
 
 const timeline = [
@@ -147,7 +149,19 @@ const faqs = [
     </div>
   </section>
 
-  <section class="relative bg-white">
+  <section id="results" class="relative bg-white scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">SEO results</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          What SEO has done for our clients.
+        </h2>
+      </div>
+      <ResultsGrid results={seoResults} />
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-bg-soft)]">
     <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
       <div class="max-w-2xl mb-12 reveal">
         <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">SEO FAQs</p>

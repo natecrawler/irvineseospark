@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/Button.astro';
+import ResultsGrid from '../../components/ResultsGrid.astro';
+import { adsResults } from '../../data/results';
 
 const deliverables = [
   {
@@ -30,10 +32,10 @@ const deliverables = [
 ];
 
 const highlights = [
-  { label: 'Intent', body: 'Campaigns structured around what buyers actually search' },
-  { label: 'Tracking', body: 'Conversions measured before budgets scale' },
-  { label: 'Testing', body: 'Ads and landing pages tested continuously' },
-  { label: 'Reporting', body: 'Cost per lead and revenue, not impressions' },
+  { label: '−29%', body: 'cost per lead for a car dealership in 6 months' },
+  { label: '+46%', body: 'conversion rate for an HVAC company in 90 days' },
+  { label: '4.1x', body: 'return on ad spend for an outdoor gear store, up from 2.6x' },
+  { label: '−36%', body: 'cost per qualified lead for a B2B software company in 6 months' },
 ];
 
 const launchTimeline = [
@@ -143,7 +145,19 @@ const faqs = [
     </div>
   </section>
 
-  <section class="relative bg-white">
+  <section id="results" class="relative bg-white scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Google Ads results</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          What paid search has done for our clients.
+        </h2>
+      </div>
+      <ResultsGrid results={adsResults} />
+    </div>
+  </section>
+
+  <section class="relative bg-[var(--color-bg-soft)]">
     <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-24">
       <div class="max-w-2xl mb-12 reveal">
         <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Paid Search FAQs</p>

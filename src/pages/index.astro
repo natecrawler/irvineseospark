@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
+import ResultsGrid from '../components/ResultsGrid.astro';
+import { featuredResults } from '../data/results';
 
 const services = [
   {
@@ -73,7 +75,11 @@ const tiers = [
   },
 ];
 
-const tracked = ['Qualified leads generated', 'Deals closed', 'Revenue gained'];
+const heroStats = [
+  { stat: '−29%', label: 'cost per lead', context: 'Car dealership · Google Ads · 6 months' },
+  { stat: '+54%', label: 'non-brand search clicks', context: 'Dental practice · Local SEO · 9 months' },
+  { stat: '4.1x', label: 'return on ad spend, up from 2.6x', context: 'Outdoor gear store · Google Shopping · 4 months' },
+];
 ---
 
 <Layout
@@ -126,23 +132,22 @@ const tracked = ['Qualified leads generated', 'Deals closed', 'Revenue gained'];
             <div class="absolute -inset-4 bg-gradient-to-br from-[var(--color-amber-200)] via-[var(--color-amber-100)] to-[var(--color-navy-50)] rounded-3xl blur-2xl opacity-70"></div>
             <div class="relative rounded-3xl bg-[var(--color-navy-600)] p-8 lg:p-10 text-white overflow-hidden">
               <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[var(--color-amber-500)]/15 blur-2xl"></div>
-              <p class="text-[var(--color-amber-400)] text-xs uppercase tracking-[0.2em] font-semibold mb-4">ROI driven</p>
-              <div class="relative text-2xl lg:text-3xl font-display font-bold text-white leading-snug mb-6">
-                We report on the numbers that grow your business.
-              </div>
-              <ul class="relative space-y-3 mb-6">
-                {tracked.map((item) => (
-                  <li class="flex items-center gap-3 text-white/90">
-                    <span class="w-7 h-7 shrink-0 rounded-full bg-[var(--color-amber-500)] text-[var(--color-navy-700)] flex items-center justify-center">
-                      <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0L3.3 9.3a1 1 0 1 1 1.4-1.4L8.7 12l6.6-6.6a1 1 0 0 1 1.4 0z"/></svg>
+              <p class="relative text-[var(--color-amber-400)] text-xs uppercase tracking-[0.2em] font-semibold mb-5">Client results</p>
+              <ul class="relative divide-y divide-white/10">
+                {heroStats.map((s) => (
+                  <li class="py-4 first:pt-0 flex items-center gap-5">
+                    <span class="w-24 lg:w-28 shrink-0 text-3xl lg:text-4xl font-display font-extrabold text-[var(--color-amber-400)] leading-none">{s.stat}</span>
+                    <span>
+                      <span class="block text-white font-semibold leading-snug">{s.label}</span>
+                      <span class="block text-white/55 text-xs mt-1">{s.context}</span>
                     </span>
-                    <span class="font-semibold">{item}</span>
                   </li>
                 ))}
               </ul>
-              <p class="relative pt-6 border-t border-white/10 text-white/65 text-sm leading-relaxed">
-                Every marketing dollar is tracked, measured, and optimized — so you always know what it returned.
-              </p>
+              <a href="#results" class="relative inline-flex items-center gap-1.5 mt-5 pt-5 border-t border-white/10 w-full text-sm text-[var(--color-amber-400)] font-semibold hover:text-[var(--color-amber-300)] transition-colors">
+                See more client results
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
             </div>
           </div>
         </div>
@@ -196,7 +201,22 @@ const tracked = ['Qualified leads generated', 'Deals closed', 'Revenue gained'];
     </div>
   </section>
 
-  <section class="relative bg-[var(--color-bg-soft)]">
+  <section id="results" class="relative bg-[var(--color-bg-soft)] scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Client results</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[var(--color-navy-700)] leading-tight">
+          Real numbers from <span class="text-gradient">real campaigns.</span>
+        </h2>
+        <p class="mt-5 text-[var(--color-ink-muted)] leading-relaxed">
+          A sample of what our SEO and Google Ads work has delivered, measured in leads, revenue, and cost per lead rather than impressions.
+        </p>
+      </div>
+      <ResultsGrid results={featuredResults} />
+    </div>
+  </section>
+
+  <section class="relative bg-white">
     <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
       <div class="max-w-2xl mb-14 reveal">
         <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Why us</p>
@@ -224,7 +244,7 @@ const tracked = ['Qualified leads generated', 'Deals closed', 'Revenue gained'];
     </div>
   </section>
 
-  <section class="relative bg-white">
+  <section class="relative bg-[var(--color-bg-soft)]">
     <div class="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
       <div class="text-center max-w-2xl mx-auto mb-14 reveal">
         <p class="text-[var(--color-amber-700)] font-semibold text-xs uppercase tracking-[0.2em] mb-4">Pricing</p>
