@@ -19,7 +19,8 @@ const {
   noindex = false,
 } = Astro.props;
 
-const fullTitle = title.includes('Irvine SEO Spark') ? title : `${title} | Irvine SEO Spark`;
+// Titles that already carry the brand name (either spelling) are used as-is.
+const fullTitle = /Irvine\s?SEO\s?Spark/i.test(title) ? title : `${title} | Irvine SEO Spark`;
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toString();
 ---
 
