@@ -101,6 +101,13 @@ import Button from '../components/Button.astro';
               ></textarea>
             </div>
 
+            <div class="flex items-start gap-3">
+              <input type="checkbox" id="sms-consent" name="sms-consent" value="yes" class="mt-1 w-4 h-4 shrink-0 accent-[var(--color-navy-600)]" />
+              <label for="sms-consent" class="text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                I agree to receive text messages from Irvine SEO Spark at the number above about my inquiry, appointments and services. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is optional and not required to buy anything. See our <a href="/privacy-policy" class="underline">Privacy Policy</a> and <a href="/terms" class="underline">Terms &amp; Conditions</a>.
+              </label>
+            </div>
+
             <Button type="submit" variant="primary" size="lg" class="w-full">Send message</Button>
             <p class="text-xs text-[var(--color-ink-subtle)] text-center">By submitting, you agree to be contacted by Irvine SEO Spark. No spam, ever.</p>
           </form>
